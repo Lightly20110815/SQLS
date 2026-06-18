@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SQLS · SQL 积木编辑器</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">S</span>
+      <span>SQLS<span class="sub">SQL 积木 · 直连数据库</span></span>
+    </div>
+    <div class="spacer"></div>
+    <div class="segmented" id="mode-toggle">
+      <button data-mode="blocks" class="active">🧩 积木</button>
+      <button data-mode="code">⌨ 代码</button>
+    </div>
+    <button class="btn btn-outline" id="btn-reset" title="把演示数据库恢复到初始状态">↺ 重置数据库</button>
+    <button class="btn btn-primary" id="btn-run">▶ 运行</button>
+  </header>
+
+  <div class="main">
+    <aside class="palette" id="palette"></aside>
+
+    <section class="stage">
+      <!-- block mode -->
+      <div class="canvas" id="canvas">
+        <div class="canvas-hint" id="canvas-hint">从左侧积木盒拖出语句开始 · 或切换到「代码」模式</div>
+      </div>
+      <div class="live-sql" id="live-sql"><span class="lp-label">实时生成的 SQL</span><span id="live-sql-text">—</span></div>
+
+      <!-- code mode -->
+      <div class="editor hidden" id="editor">
+        <div class="editor-hint">直接编写 SQL；切回「积木」会尝试把它还原成积木（支持 SELECT / INSERT / UPDATE / DELETE / CREATE TABLE / DROP TABLE）。</div>
+        <textarea id="sql-input" spellcheck="false" placeholder="-- 在此编写 SQL&#10;SELECT * FROM customers;"></textarea>
+      </div>
+    </section>
+  </div>
+
+  <section class="results">
+    <div class="results-head">
+      <span class="title">结果</span>
+      <span class="meta" id="results-meta"></span>
+      <span class="spacer"></span>
+    </div>
+    <div class="results-body" id="results-body">
+      <div class="placeholder">运行后在此显示查询结果</div>
+    </div>
+  </section>
+
+  <div class="snackbar" id="snackbar"></div>
+
+  <!-- shared datalists for schema-aware autocompletion -->
+  <datalist id="dl-tables"></datalist>
+  <datalist id="dl-columns"></datalist>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

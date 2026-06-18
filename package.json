@@ -1,0 +1,18 @@
+{
+  "name": "sqls",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "SQL Scratch — a Scratch-style block editor that compiles to real SQL and runs against a live PostgreSQL database.",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "pg": "^8.13.1"
+  }
+}
